@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マインドチューニング講座 ワークブック</title><style>
+:root{--ink:#1f2430;--ink-soft:#3d4356;--cream:#f8f4ec;--cream-deep:#efe7d8;--gold:#b6883f;--gold-deep:#8f6a2e;--line:#ddd3bd;--white:#fffdf9}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#cfc8b8;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP","WenQuanYi Zen Hei",sans-serif;font-size:10pt;line-height:1.65}
+.tool{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;font-size:12px}
+.tool button{background:var(--gold);color:#fff;border:0;border-radius:4px;padding:6px 14px;font-weight:700;cursor:pointer}
+.tool span{opacity:.85}
+.page{width:210mm;height:297mm;margin:8mm auto;background:var(--white);position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.25);page-break-after:always;break-after:page}
+.ph{position:absolute;left:0;right:0;top:0;height:11mm;padding:0 15mm;display:flex;justify-content:space-between;align-items:center;font-size:7.5pt;letter-spacing:.08em;color:var(--cream);background:var(--ink);border-bottom:1.2mm solid var(--gold)}
+.ph b{font-weight:600}
+.pf{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--gold-deep)}
+.pb{position:absolute;left:15mm;right:15mm;top:17mm;bottom:13mm}
+.chead{border-bottom:.4mm solid var(--gold);padding-bottom:3mm;margin-bottom:3.5mm}
+.cno{font-size:8pt;letter-spacing:.2em;color:var(--gold-deep);font-weight:700}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","WenQuanYi Zen Hei",serif;font-size:19pt;margin:1mm 0 2mm;line-height:1.35;color:var(--ink)}
+.goal{margin:0;font-size:9.6pt;color:var(--ink-soft)}
+.goal span{display:inline-block;background:var(--gold);color:#fff;font-size:7.5pt;font-weight:700;padding:.3mm 2.4mm;border-radius:2mm;margin-right:2.5mm;letter-spacing:.1em}
+h3{font-size:10.6pt;margin:5mm 0 2mm;padding-left:2.6mm;border-left:1.2mm solid var(--gold);line-height:1.3}
+h4{font-size:10pt;margin:0 0 1.2mm;color:var(--ink)}
+.wdesc{margin:0 0 2mm;font-size:9pt;color:var(--ink-soft);white-space:pre-line}
+.voice{background:var(--cream);border-radius:2mm;padding:2.6mm 4mm}
+.voice p{margin:.8mm 0;color:var(--ink-soft);font-size:10pt}
+.voice p:before{content:"「";color:var(--gold-deep)}.voice p:after{content:"」";color:var(--gold-deep)}
+.brain{margin-top:3.5mm;border:.3mm solid var(--gold);border-radius:2mm;padding:3mm 4mm 3mm;position:relative;margin-top:5mm}
+.brainlab{position:absolute;top:-2.6mm;left:4mm;background:var(--ink);color:var(--cream);font-size:7.5pt;padding:.3mm 3mm;border-radius:2mm;letter-spacing:.1em}
+.brain h5{margin:0 0 1mm;font-size:10pt;color:var(--gold-deep)}
+.brain p{margin:0;font-size:9.6pt}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:2.4mm;align-items:flex-start;margin:1.8mm 0}
+.cb{flex:none;width:3.4mm;height:3.4mm;border:.35mm solid var(--gold-deep);border-radius:.8mm;margin-top:1.1mm}
+table{border-collapse:collapse;width:100%}
+.shift th{background:var(--ink);color:var(--cream);font-size:8pt;padding:1.2mm 2.5mm;text-align:left;font-weight:600}
+.shift td{padding:2.4mm 2.5mm;border-bottom:.25mm solid var(--line);vertical-align:top;font-size:9.4pt}
+.shift td.ng{width:62mm;background:var(--cream);color:var(--ink-soft)}
+.shift td.ng:before{content:"×　";color:var(--gold-deep);font-weight:700}
+.shift td.ok{color:var(--ink)}
+.shift.three td.ng:before{content:""}
+.shift.three td.ng{width:36mm;font-weight:600}
+.note{font-size:8.4pt;color:var(--ink-soft);margin:2mm 0 0;background:var(--cream);padding:2mm 3mm;border-radius:2mm}
+.work{margin-bottom:4.2mm}
+.wt{border:.3mm solid var(--gold)}
+.wt th{background:var(--cream-deep);color:var(--ink);font-size:8pt;padding:1.2mm 2mm;border:.25mm solid var(--line);text-align:left;font-weight:700;white-space:pre-line}
+.wt td{border:.25mm solid var(--line);padding:1.5mm 2mm;vertical-align:top;font-size:9.6pt;white-space:pre-wrap}
+.wt td.lab{background:var(--cream);font-weight:700;font-size:8.4pt;color:var(--ink-soft);width:26mm;white-space:pre-line}
+.ruled{border:.3mm solid var(--gold);border-radius:1.5mm;padding:1mm 3mm;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 7.6mm,var(--line) 7.6mm,var(--line) 7.9mm);background-position:0 .2mm;line-height:7.9mm;font-size:9.4pt}
+.lifeline{height:92mm;border:.3mm solid var(--gold);border-radius:1.5mm;position:relative;background:linear-gradient(var(--cream),var(--cream))}
+.lifeline svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lifeline .mid{stroke:var(--gold);stroke-width:.4;stroke-dasharray:2 2}
+.lifeline .t{font-size:4px;fill:var(--gold-deep)}
+.step{display:flex;border:.35mm solid var(--ink);border-radius:2mm;overflow:hidden}
+.steplab{background:var(--ink);color:var(--cream);writing-mode:horizontal-tb;width:24mm;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9pt;letter-spacing:.1em;flex:none}
+.stepbody{flex:1;padding:2mm 3mm;background:var(--cream)}
+.clearing{border:.3mm solid var(--gold);border-radius:2mm;padding:2.6mm 3mm 3mm;background:var(--cream)}
+.clearing .gem{color:var(--gold)}
+.clearing .wt{background:var(--white)}
+.decl{display:flex;align-items:flex-end;gap:2mm;margin:3.2mm 0;font-size:9.4pt}
+.decl .dl{flex:1;border-bottom:.35mm solid var(--gold-deep);min-height:8mm}
+.decl.big{align-items:flex-start}.decl.big .dl{border:.3mm solid var(--gold);border-radius:1.5mm;padding:1.5mm 2.5mm}
+.decl.big span{font-weight:700;color:var(--gold-deep);padding-top:1mm}
+.formula{background:var(--ink);color:var(--cream);padding:3mm 4mm;border-radius:2mm;font-size:9.4pt;margin:0 0 3mm}.formula b{color:#e5c98a}
+.memo h3{margin-top:0}
+.cover{height:100%;display:flex;flex-direction:column}
+.cband{height:112mm;background:var(--ink);border-bottom:2.2mm solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center}
+.cband .gem.big{color:var(--gold);font-size:60pt;line-height:1}
+.ctext{padding:16mm 22mm;text-align:center;flex:1;background:var(--cream)}
+.c1{letter-spacing:.2em;font-size:9pt;color:var(--gold-deep);margin:0 0 6mm;font-weight:700}
+.cover h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","WenQuanYi Zen Hei",serif;font-size:30pt;margin:0;color:var(--ink);letter-spacing:.06em}
+.cline{width:40mm;height:.5mm;background:var(--gold);margin:6mm auto}
+.c2{font-size:15pt;letter-spacing:.35em;margin:0 0 10mm;color:var(--ink-soft)}
+.c3{font-size:10pt;color:var(--ink-soft);margin:0 0 14mm}
+.c4{font-size:11pt;letter-spacing:.15em;margin:0;color:var(--ink);font-weight:700}
+.letter{background:var(--cream);border-left:1.2mm solid var(--gold);padding:3mm 5mm;margin-top:2mm}
+.letter p{margin:2mm 0}
+.toc td{padding:1.5mm 2mm;border-bottom:.25mm solid var(--line);vertical-align:top;font-size:8.8pt}
+.toc .tn{width:10mm;color:var(--gold-deep);font-weight:700;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.toc .tt{width:62mm;font-weight:700}
+.toc .tg{color:var(--ink-soft)}
+.pledge{display:flex;flex-direction:column;text-align:center;padding:8mm 6mm;border:.5mm solid var(--gold);border-radius:3mm;height:100%;background:var(--cream)}
+.pl1{letter-spacing:.3em;color:var(--gold-deep);font-weight:700;font-size:9pt;margin-bottom:3mm}
+.pledge h2{font-size:23pt;margin:0 0 5mm}
+.pledge p{margin:0 0 6mm;color:var(--ink-soft)}
+.pbox{flex:1;min-height:100mm;background:var(--white);border:.3mm solid var(--gold);border-radius:2mm;text-align:left;padding:3mm 4mm;margin-bottom:8mm;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 9.6mm,var(--line) 9.6mm,var(--line) 9.9mm);line-height:9.9mm}
+.psign{display:flex;gap:10mm}.psign div{flex:1;display:flex;gap:3mm;align-items:flex-end;text-align:left}
+.psign span{font-weight:700;font-size:9pt}.psign i{flex:1;border-bottom:.35mm solid var(--ink);min-height:8mm;font-style:normal;text-align:left;padding:0 2mm}
+[contenteditable]:focus{outline:2px solid rgba(182,136,63,.5);outline-offset:-2px}
+@page{size:A4;margin:0}
+@media print{body{background:none}.tool{display:none}.page{margin:0;box-shadow:none}}
+</style></head><body>
+<div class="tool"><button onclick="window.print()">印刷 / PDFに保存</button><span>印刷の設定で「背景のグラフィック」をONにすると、色がきれいに出ます。画面で入力した内容は保存されないので、PDFに保存してください。</span></div>
+<section class="page" style="background:var(--cream)"><div class="cover"><div class="cband"><div class="gem big">◆</div></div>
+<div class="ctext"><p class="c1">脳科学 × NLP × セルフクリアリング</p>
+<h1>マインドチューニング講座</h1><div class="cline"></div><p class="c2">ワークブック</p>
+<p class="c3">学んだのに、結果につながらない。<br>その理由は、知識ではなく「思考のクセ」にあります。</p>
+<p class="c4">美智代（みっちゃん先生）</p></div></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>WELCOME</span></div><div class="pb"><div class="chead"><div class="cno">WELCOME</div><h2>はじめに</h2></div>
+<div class="letter"><p>この講座は、やさしいだけの場所ではありません。</p>
+<p>今のままでは、変わらないからです。<br>でも、ここまで学び、動いてきたあなたなら、必ず変われます。</p>
+<p>足りないのは、知識でも、才能でもありません。<br>動きを止めている「思い込み」と「疲れ」を、ひとつずつ、ほどくこと。</p>
+<p>12の章で、現在地を知り、本音を聞き、思い込みを手放し、<br>あなたの言葉で、あなたの価値を語れる状態へ整えていきます。</p></div>
+<h3>このワークブックの使い方</h3>
+<ul class="checks"><li><span class="cb"></span>1つの章は「学びのページ」と「ワークのページ」でできています</li>
+<li><span class="cb"></span>手で書いても、パソコン上で入力しても構いません（入力内容は保存されないので、PDFに保存してください）</li>
+<li><span class="cb"></span>きれいに書かなくて大丈夫。7割で出して、走りながら整えます</li>
+<li><span class="cb"></span>書いたものは、誰にも見せなくていい。自分にだけは、正直に</li></ul>
+<h3>目次</h3>
+<table class="toc"><tbody><tr><td class="tn">01</td><td class="tt">この講座の約束</td><td class="tg">「教わる人」から「自分で決める人」になる</td></tr><tr><td class="tn">02</td><td class="tt">現在地を知る</td><td class="tg">目的地を決める前に、現在地を正確につかむ</td></tr><tr><td class="tn">03</td><td class="tt">余白をつくる</td><td class="tg">本来の思考力と体力を取り戻す</td></tr><tr><td class="tn">04</td><td class="tt">強みを棚卸しする</td><td class="tg">当たり前になっている強みを、言葉にする</td></tr><tr><td class="tn">05</td><td class="tt">本音を聞く</td><td class="tg">ありのままの本音を、否定せずに受け取る</td></tr><tr><td class="tn">06</td><td class="tt">思い込みを見つける</td><td class="tg">行動を止めている「べき・ねば」を見つける</td></tr><tr><td class="tn">07</td><td class="tt">「ちゃんと」を手放す</td><td class="tg">罪悪感の奥にある、本当の望みを見つける</td></tr><tr><td class="tn">08</td><td class="tt">見方を変える</td><td class="tg">出来事と、そこにつけた意味を切り分ける</td></tr><tr><td class="tn">09</td><td class="tt">受け取る力</td><td class="tg">ほめ言葉・助け・お客様の声を、まっすぐ受け取る</td></tr><tr><td class="tn">10</td><td class="tt">お金と値付け</td><td class="tg">お金の思い込みをほどき、価値に見合う値をつける</td></tr><tr><td class="tn">11</td><td class="tt">「あなたから受けたい」を言葉にする</td><td class="tg">自分の看板を、一文で言えるようになる</td></tr><tr><td class="tn">12</td><td class="tt">90日の歩き方</td><td class="tg">決めて、出して、整える。90日を始める</td></tr></tbody></table>
+<h3>この講座で、叶えたいこと</h3><div class="ruled" data-grow="1" style="height:10mm" contenteditable="true" spellcheck="false"></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>2</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 01　この講座の約束</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 01</div><h2>この講座の約束</h2>
+<p class="goal"><span>ゴール</span>「教わる人」から「自分で決める人」になる</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>こんなに学んだのに、なぜ結果につながらないんだろう。</p><p>資格もある。発信もしている。それでも申し込みは来ない。</p><p>頑張ってきた分、疲れている。でも本当は、自分の力で収入をつくりたい。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>知識が増えても動けない理由</h5><p>脳は、新しい行動よりも「いつものやり方」を選ぶように働きます。知識が頭に入っても、行動のクセが変わらなければ、毎日は同じ形に戻ります。この講座では、知識を足す前に、動きを止めているクセのほうを整えます。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>自分にだけは、うそをつかずに書く</li><li><span class="cb"></span>答えを待たず、まず自分で決めてから質問する</li><li><span class="cb"></span>完璧に仕上げなくていい。7割で出して、走りながら整える</li><li><span class="cb"></span>人と比べず、先月の自分と比べる</li><li><span class="cb"></span>できなかった日も、記録をやめない</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">もう少し勉強してから動こう</td><td class="ok">知識はもう足りています。足りないのは、決めて出す回数です</td></tr><tr><td class="ng">先生が正解を教えてくれるはず</td><td class="ok">正解は、あなたのお客様の中にあります。先生は、そこへ届く道具を渡します</td></tr><tr><td class="ng">私にはまだ早い</td><td class="ok">「まだ」と言い続けている間は、ずっと「まだ」のままです</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>3</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 01　この講座の約束</span></div><div class="pb"><div class="work"><h4>プロフィールシート</h4><p class="wdesc">この講座での、あなたの出発点を書きます。きれいに書かなくて大丈夫です。</p><table class="wt kv" data-grow="1"><tbody><tr style="height:24mm"><td class="lab" style="width:44mm">呼んでほしい名前
+（ひらがな・カタカナ・漢字で）</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td class="lab" style="width:44mm">今の仕事・活動</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td class="lab" style="width:44mm">持っている資格
+これまで学んだこと</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td class="lab" style="width:44mm">発信していること</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td class="lab" style="width:44mm">今いちばん困っていること</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td class="lab" style="width:44mm">この講座を選んだ理由</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td class="lab" style="width:44mm">講座が終わるころ、
+どうなっていたいか</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>4</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 02　現在地を知る</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 02</div><h2>現在地を知る</h2>
+<p class="goal"><span>ゴール</span>目的地を決める前に、現在地を正確につかむ</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>頑張っているのに、どこへ向かっているのか分からなくなる。</p><p>人生をやり直したいわけじゃない。ただ、このままの3年後は想像したくない。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>「そこそこでいい」は、脳の安全運転</h5><p>脳は、変化を危険と感じて、今の状態を保とうとします。「まあ、こんなものかな」という納得は、この働きであることが多いのです。本当の願いを、小さく書き換えていないか確かめます。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>過去は責める材料ではなく、地図として使う</li><li><span class="cb"></span>谷の時期にも、必ず身についた力がある</li><li><span class="cb"></span>「そこそこでいい」を、本心と思い込んでいないか疑う</li><li><span class="cb"></span>カーナビは、現在地と目的地の2つがそろって道を示す</li><li><span class="cb"></span>願いに、いい悪いをつけない</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">欲を持つのは図々しい</td><td class="ok">書くことと、叶えることは別です。まず、書くだけ書く</td></tr><tr><td class="ng">この年齢から変わるのは無理</td><td class="ok">変えるのは性格ではなく、選び方のクセ。経験は、そのまま資産です</td></tr><tr><td class="ng">今のままでも悪くないから</td><td class="ok">悪くないのと、望んでいるのは別です。望みを一度、数字や言葉にしてみる</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>5</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 02　現在地を知る</span></div><div class="pb"><div class="work"><h4>ワーク1　ライフライン</h4><p class="wdesc">横軸は年齢。上は「最高」、下は「最悪」。これまでの人生の山と谷を、線で描きます。いちばん右が「現在地」です。</p>
+<div class="lifeline" contenteditable="true" spellcheck="false"><svg viewBox="0 0 170 92" preserveAspectRatio="none"><line x1="0" y1="46" x2="170" y2="46" class="mid"/><text x="2" y="9" class="t">最高</text><text x="2" y="90" class="t">最悪</text><text x="150" y="44" class="t">現在地→</text></svg></div></div><div class="work"><h4>谷の時期に身についた力</h4><p class="wdesc">つらかった時期に、乗り越えるために身についた力・考え方を書きます。</p><div class="ruled" data-grow="1" style="height:44mm" contenteditable="true" spellcheck="false"></div></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:18mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>6</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 02　現在地を知る</span></div><div class="pb"><div class="work"><h4>ワーク2　欲しいものリスト</h4><p class="wdesc">6つの領域で、「こうなったらいいな」を、遠慮せず書きます。叶うかどうかは、まだ考えません。</p><table class="wt" data-grow="1"><thead><tr><th>領域</th><th>いまの状態</th><th>本当は、こうなったらいい</th></tr></thead><tbody><tr style="height:29mm"><td class="lab">仕事</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">お金</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">時間・ゆとり</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">人間関係</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">心と体</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">暮らし・夢</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>7</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 03　余白をつくる</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 03</div><h2>余白をつくる</h2>
+<p class="goal"><span>ゴール</span>本来の思考力と体力を取り戻す</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>やることが多すぎて、考える時間がない。</p><p>休むと罪悪感がある。でも、休まないと何も進まない。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>疲れた脳は、正しく選べない</h5><p>睡眠不足や疲れがたまると、冷静に判断する力が落ちると言われています。そんなときの「やりたいこと」は、本心ではなく「ただ休みたい」ということも多いのです。まず余白をつくります。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>削っていいのは、仕事・家事・付き合いの時間だけ</li><li><span class="cb"></span>睡眠と、ぼんやりする時間は削らない</li><li><span class="cb"></span>「やめたら大変なことになる」は、まず思い込みを疑う</li><li><span class="cb"></span>いっぺんにやめない。まず1割から</li><li><span class="cb"></span>人を動かさなくていいことから手放す</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">みんなも我慢しているから</td><td class="ok">みんなが我慢していることと、あなたが我慢し続けることは別の話です</td></tr><tr><td class="ng">休んだら周りに迷惑がかかる</td><td class="ok">倒れてから止まるほうが、ずっと大きな迷惑になります</td></tr><tr><td class="ng">やらなきゃいけないから</td><td class="ok">本当に「しなきゃ」なのか、一度だけ確かめます</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>8</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 03　余白をつくる</span></div><div class="pb"><div class="work"><h4>ワーク3　やめることの棚卸し</h4><p class="wdesc">やらなくていいなら、ラッキーだと思うことを書き出し、続けている理由を確かめます。</p><table class="wt" data-grow="1"><thead><tr><th>やめてもいいこと</th><th>今、続けている理由</th><th>やめたら起きると思うこと</th><th>本当に起きる？
+（○△×）</th></tr></thead><tbody><tr style="height:22mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:14mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>9</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 03　余白をつくる</span></div><div class="pb"><div class="work"><h4>ワーク4　最初の1割を手放す</h4><p class="wdesc">一気にやめません。まず、ひとつだけ選びます。</p><table class="wt kv"><tbody><tr style="height:22mm"><td class="lab" style="width:44mm">今週、やめる（減らす）こと</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td class="lab" style="width:44mm">そのために、今日できること</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:22mm"><td class="lab" style="width:44mm">手放して空いた時間で、
+したいこと</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="work"><h4>つい笑顔になってしまうことは？</h4><p class="wdesc">リラックスする、幸せを感じる、時間を忘れる。思いつくだけ書きます。</p><div class="ruled" data-grow="1" style="height:40mm" contenteditable="true" spellcheck="false"></div></div><div class="work"><h4>自分だけの時間</h4><p class="wdesc">まずは、1日30分から。いつ・どこで・何をするかを決めます。</p><table class="wt kv"><tbody><tr style="height:13mm"><td class="lab" style="width:30mm">いつ</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:13mm"><td class="lab" style="width:30mm">どこで</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:13mm"><td class="lab" style="width:30mm">何をする</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>10</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 04　強みを棚卸しする</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 04</div><h2>強みを棚卸しする</h2>
+<p class="goal"><span>ゴール</span>当たり前になっている強みを、言葉にする</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>私なんて、特別なことは何もしていない。</p><p>資格はあるのに、他の人との違いを説明できない。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>自分の強みは、自分では見えにくい</h5><p>脳は、慣れたことを「当たり前」として意識から外します。あなたが無意識にできることほど、強みが隠れています。自分の目だけでなく、人の目を借りて探します。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>簡単にできることほど、価値を疑う</li><li><span class="cb"></span>人から言われた言葉を、流さずに書き留める</li><li><span class="cb"></span>経歴は、全部つながっていると考える</li><li><span class="cb"></span>苦手を直す前に、得意を磨く</li><li><span class="cb"></span>強みは「誰の役に立つか」までセットで考える</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">普通のことしかしていない</td><td class="ok">あなたの普通は、誰かにとって「どうしてそんなことができるの？」です</td></tr><tr><td class="ng">あの人のほうがすごい</td><td class="ok">すごさの種類が違うだけ。お客様が選ぶのは「あなたの種類」です</td></tr><tr><td class="ng">経歴がバラバラで売りにならない</td><td class="ok">バラバラに見えるのは、まだ線でつないでいないだけです</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>11</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 04　強みを棚卸しする</span></div><div class="pb"><div class="work"><h4>ワーク5　強みの棚卸し</h4><p class="wdesc">思いつくまま、箇条書きで書きます。</p><table class="wt kv" data-grow="1"><tbody><tr style="height:30mm"><td class="lab" style="width:40mm">人から何度も言われる言葉</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td class="lab" style="width:40mm">よく頼まれること</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td class="lab" style="width:40mm">時間を忘れて没頭すること</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td class="lab" style="width:40mm">これまでの仕事・資格・学び</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td class="lab" style="width:40mm">説明しなくても自然にできること</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:20mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>12</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 04　強みを棚卸しする</span></div><div class="pb"><div class="work"><h4>ワーク6　3人に聞いてみる</h4><p class="wdesc">信頼できる3人に、こう聞きます。「私のどんなところが、あなたの役に立っている？」返ってきた言葉を、そのまま書きます。</p>
+<table class="wt"><thead><tr><th style="width:30mm">聞いた人</th><th>返ってきた言葉（そのまま）</th></tr></thead><tbody>
+<tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="work"><h4>強みの一文</h4><p class="wdesc">3人の言葉と棚卸しを見て、下の型に当てはめて書きます。
+「私は ______ な人が、______ できるように、______ で支えられる」</p><div class="ruled" data-grow="1" style="height:36mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>13</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 05　本音を聞く</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 05</div><h2>本音を聞く</h2>
+<p class="goal"><span>ゴール</span>ありのままの本音を、否定せずに受け取る</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>不満を言うのは、わがままな気がする。</p><p>本当はどうしたいのか、自分でも分からなくなっている。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>感情は、言葉にすると小さくなる</h5><p>モヤモヤに名前をつけたり、書き出したりすると、気持ちの波が落ち着きやすいと言われています。いい・悪いを決める前に、まず、そのまま書きます。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>本音に、いい悪いをつけない</li><li><span class="cb"></span>不満は、現在地を教えてくれる印</li><li><span class="cb"></span>不満に気づいたら、すぐ解決しなきゃ、ではない</li><li><span class="cb"></span>人に言えない本音ほど、自分には正直に書く</li><li><span class="cb"></span>書いたものを、誰にも見せなくていい</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">こんなことを思う私は、性格が悪い</td><td class="ok">思うことと、行動することは別です。思うだけなら、自由です</td></tr><tr><td class="ng">不満を言っても何も変わらない</td><td class="ok">言葉にしないまま抱えた不満は、判断を曇らせることがあります</td></tr><tr><td class="ng">感謝すべきなのに</td><td class="ok">感謝と不満は、同時に持てます。どちらも本当です</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>14</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 05　本音を聞く</span></div><div class="pb"><div class="work"><h4>ワーク7　私の中の不満</h4><p class="wdesc">今の生活の中の不満・モヤモヤと、「もう少しこうだったらいいな」を書きます。解決しようとしなくて大丈夫です。</p><table class="wt" data-grow="1"><thead><tr><th>領域</th><th>今の不満・モヤモヤ</th><th>もう少し、こうだったらいいな</th></tr></thead><tbody><tr style="height:29mm"><td class="lab">仕事</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">お金</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">時間・ゆとり</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">人間関係</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">心と体</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">暮らし・夢</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>15</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 05　本音を聞く</span></div><div class="pb"><div class="work"><h4>ワーク8　人に対する本音</h4><p class="wdesc">家族・仕事の相手・友人など、人に対して感じていることを書きます。誰にも見せません。</p><table class="wt" data-grow="1"><thead><tr><th>相手</th><th>今の不満・モヤモヤ</th><th>本当は、こうしてほしい</th></tr></thead><tbody><tr style="height:21mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:21mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:21mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:21mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:21mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="work clearing"><h4><span class="gem">◆</span> セルフクリアリングの時間</h4>
+<p class="wdesc">今のワークで見つかった、手放したい思い込みを1つ選んで書きます。</p>
+<table class="wt kv"><tbody>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">手放したい思い込み</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">そのとき、体のどこで<br>何を感じるか</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">これから選ぶ<br>新しい言葉</td><td contenteditable="true" spellcheck="false"></td></tr>
+</tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>16</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 06　思い込みを見つける</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 06</div><h2>思い込みを見つける</h2>
+<p class="goal"><span>ゴール</span>行動を止めている「べき・ねば」を見つける</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>発信しなきゃと思うのに、手が止まる。</p><p>目立つ人を見るとザワザワする。そんな自分も嫌になる。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>脳は、信じていることを裏づける材料を拾う</h5><p>「私は売り込みが苦手」と信じていると、うまくいかなかった場面ばかりが記憶に残りやすくなります。思い込みは事実ではなく、脳の「見るクセ」です。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>ザワザワは、思い込みを教えてくれる合図</li><li><span class="cb"></span>「べき」「ねば」「普通は」が出たら、ルールのサイン</li><li><span class="cb"></span>そのルールは、いつ、誰から受け取ったかを問う</li><li><span class="cb"></span>今の自分に、そのルールが必要かを確かめる</li><li><span class="cb"></span>ルールは、自分で選び直せる</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">あの人の言動が許せない</td><td class="ok">許せなさの裏には、私が大切にしているルールがあります。まず、それを見つけます</td></tr><tr><td class="ng">これは事実だから変えられない</td><td class="ok">「事実」と「私がつけた意味」を、分けて書いてみます</td></tr><tr><td class="ng">私はこういう性格だから</td><td class="ok">性格ではなく、長年のクセです。クセは、練習で変わります</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>17</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 06　思い込みを見つける</span></div><div class="pb"><div class="work"><h4>ワーク9　ザワザワ探し</h4><p class="wdesc">モヤッとした、ザワッとした場面を書き出し、奥にあるルールを探します。</p><table class="wt" data-grow="1"><thead><tr><th>モヤッとした場面
+（誰の・何に）</th><th>そのとき浮かんだ
+「〜べき」</th><th>そのルールは
+いつ・誰から？</th><th>今の私に
+必要？（必要／書き換え／手放す）</th></tr></thead><tbody><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:14mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>18</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 06　思い込みを見つける</span></div><div class="pb"><div class="work"><h4>書いて気づいたこと</h4><p class="wdesc">ワーク9を見返して、同じルールが何度も出ていませんか？ 気づいたことを自由に書きます。</p><div class="ruled" data-grow="1" style="height:70mm" contenteditable="true" spellcheck="false"></div></div><div class="work clearing"><h4><span class="gem">◆</span> セルフクリアリングの時間</h4>
+<p class="wdesc">今のワークで見つかった、手放したい思い込みを1つ選んで書きます。</p>
+<table class="wt kv"><tbody>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">手放したい思い込み</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">そのとき、体のどこで<br>何を感じるか</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">これから選ぶ<br>新しい言葉</td><td contenteditable="true" spellcheck="false"></td></tr>
+</tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>19</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 07　「ちゃんと」を手放す</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 07</div><h2>「ちゃんと」を手放す</h2>
+<p class="goal"><span>ゴール</span>罪悪感の奥にある、本当の望みを見つける</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>ちゃんとしなきゃ、と一日中思っている。</p><p>手を抜くと、悪いことをしている気がする。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>罪悪感は、心の警報</h5><p>「私はこうしたい」と「周りはこう思うはず」がぶつかったとき、罪悪感が鳴ります。警報が鳴る場所にこそ、あなた自身の本当の望みが隠れています。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>「ちゃんと」の基準は、誰が決めたものかを確かめる</li><li><span class="cb"></span>罪悪感が鳴ったら、望みを探すチャンス</li><li><span class="cb"></span>選び直すことは、投げ出すことではない</li><li><span class="cb"></span>家族も仕事も大切にしたまま、やり方だけ変える</li><li><span class="cb"></span>自分を満たすことは、周りを満たす土台になる</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">苦手なことも頑張って克服すべき</td><td class="ok">全部を平均点にしなくていい。苦手は、頼る・省く・仕組みで補えます</td></tr><tr><td class="ng">私がやらなきゃ回らない</td><td class="ok">本当に回らないか、一度だけ試す。回らない分は、周りの出番です</td></tr><tr><td class="ng">好きなことでお金をいただくなんて</td><td class="ok">お客様の役に立った対価です。受け取ることで、次の人も助けられます</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>20</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 07　「ちゃんと」を手放す</span></div><div class="pb"><div class="work"><h4>ワーク10　罪悪感の正体</h4><p class="wdesc">罪悪感を感じていることを書き、その奥にある望みと、裏側の強みを見つけます。</p><table class="wt" data-grow="1"><thead><tr><th>罪悪感を
+感じていること</th><th>世間の
+「こうあるべき」</th><th>本当は、どうしたい？</th><th>その裏にある、
+私の強み</th></tr></thead><tbody><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:14mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>21</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 07　「ちゃんと」を手放す</span></div><div class="pb"><div class="work"><h4>ワーク11　選び直し宣言</h4><p class="wdesc">手放すことと、新しく選ぶことを、言い切りの形で書きます。</p>
+<div class="decl"><span>私は、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を手放し、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を選ぶ。</span></div><div class="decl"><span>私は、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を手放し、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を選ぶ。</span></div><div class="decl"><span>私は、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を手放し、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を選ぶ。</span></div><div class="decl"><span>私は、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を手放し、</span><div class="dl" contenteditable="true" spellcheck="false"></div><span>を選ぶ。</span></div></div><div class="work"><h4>選び直して、いま感じること</h4><p class="wdesc">宣言を書いてみて、体や気持ちに起きた変化を書きます。</p><div class="ruled" data-grow="1" style="height:30mm" contenteditable="true" spellcheck="false"></div></div><div class="work clearing"><h4><span class="gem">◆</span> セルフクリアリングの時間</h4>
+<p class="wdesc">今のワークで見つかった、手放したい思い込みを1つ選んで書きます。</p>
+<table class="wt kv"><tbody>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">手放したい思い込み</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">そのとき、体のどこで<br>何を感じるか</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">これから選ぶ<br>新しい言葉</td><td contenteditable="true" spellcheck="false"></td></tr>
+</tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>22</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 08　見方を変える</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 08</div><h2>見方を変える</h2>
+<p class="goal"><span>ゴール</span>出来事と、そこにつけた意味を切り分ける</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>発信しても反応がない。やっぱり私には向いていないのかも。</p><p>あの人の一言が、ずっと頭から離れない。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>出来事は同じでも、意味づけで感情が変わる</h5><p>リフレームは、NLPで使われる「枠組みを変えて見直す」技法です。事実は変えずに、意味づけだけを選び直します。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>先に、感情を認める。いきなり前向きにしない</li><li><span class="cb"></span>「出来事」と「私がつけた意味」を分けて書く</li><li><span class="cb"></span>別の見方は、最低3つ出す</li><li><span class="cb"></span>信じ込まなくていい。「そんな見方もある」で十分</li><li><span class="cb"></span>軽くなる見方を、自分で選ぶ</li></ul>
+<h3>見方を変える3つの方法</h3>
+<table class="shift three"><thead><tr><th style="width:36mm">方法</th><th>やり方</th><th>例：「投稿に反応がなかった」</th></tr></thead><tbody>
+<tr><td class="ng">① 言葉を言い換える</td><td class="ok">同じ事実を、別の言葉で言い直す</td><td class="ok">「向いていない」→「届ける相手を、まだ絞れていない」</td></tr>
+<tr><td class="ng">② 立場を変える</td><td class="ok">相手・お客様・信頼する人の目で見る</td><td class="ok">お客様は読んでいる。申し込む一歩手前で、静かに見ている</td></tr>
+<tr><td class="ng">③ 時間を変える</td><td class="ok">1年後・3年後の自分から見る</td><td class="ok">1年後の私は、この投稿の反応を材料に、もっと良い発信をしている</td></tr>
+</tbody></table>
+<p class="note">リフレームは、無理に前向きになる技ではありません。先に、つらさや悔しさを認めます。そのあとで、使います。</p>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>23</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 08　見方を変える</span></div><div class="pb"><div class="work"><h4>ワーク12　リフレームしてみる</h4><p class="wdesc">最近引っかかっていることを、下の表で見直します。</p><table class="wt" data-grow="1"><thead><tr><th>出来事
+（事実だけ）</th><th>そのときの感情</th><th>私がつけた意味</th><th>別の見方
+（①言い換え ②立場 ③時間）</th></tr></thead><tbody><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:30mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:14mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>24</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 08　見方を変える</span></div><div class="pb"><div class="work"><h4>ワーク13　引っかかっている言葉</h4><p class="wdesc">人に言われて引っかかっている言葉を、同じ流れで見直します。</p><table class="wt" data-grow="1"><thead><tr><th>言われた言葉</th><th>そのときの感情</th><th>別の見方</th></tr></thead><tbody><tr style="height:34mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:34mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:34mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:34mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="work clearing"><h4><span class="gem">◆</span> セルフクリアリングの時間</h4>
+<p class="wdesc">今のワークで見つかった、手放したい思い込みを1つ選んで書きます。</p>
+<table class="wt kv"><tbody>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">手放したい思い込み</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">そのとき、体のどこで<br>何を感じるか</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:12.0mm"><td class="lab" style="width:38mm">これから選ぶ<br>新しい言葉</td><td contenteditable="true" spellcheck="false"></td></tr>
+</tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>25</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 09　受け取る力</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 09</div><h2>受け取る力</h2>
+<p class="goal"><span>ゴール</span>ほめ言葉・助け・お客様の声を、まっすぐ受け取る</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>「すごいですね」と言われても、「いえいえ」と返してしまう。</p><p>人に頼るのが苦手。自分でやったほうが早い。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>受け取れないのは、心を守るクセ</h5><p>ほめ言葉を打ち消すのは、「期待されたら困る」「間違いだったら恥ずかしい」と、心を守る反応であることが多いようです。守るクセに気づくと、受け取る練習ができます。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>「いえいえ」の前に、一呼吸おく</li><li><span class="cb"></span>ほめ言葉は、相手からの「情報」として受け取る</li><li><span class="cb"></span>お客様の言葉は、あなたの商品の一部</li><li><span class="cb"></span>助けを借りるのは、依存ではなく、自立した人の選択</li><li><span class="cb"></span>受け取ると、相手も嬉しくなる</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">ほめられると居心地が悪い</td><td class="ok">居心地の悪さは、慣れていないだけ。回数で慣れます</td></tr><tr><td class="ng">頼ったら迷惑をかける</td><td class="ok">相手にも、役に立てる喜びがあります</td></tr><tr><td class="ng">自分でやったほうが早い</td><td class="ok">早いのは今日だけ。続けるなら、手を借りる仕組みにします</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>26</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 09　受け取る力</span></div><div class="pb"><div class="work"><h4>ワーク14　もらった言葉を振り返る</h4><p class="wdesc">最近もらったほめ言葉・感謝・感想を思い出して書きます。</p><table class="wt" data-grow="1"><thead><tr><th>もらった言葉</th><th>誰から</th><th>そのとき私は
+どう返した？
+（流した／打ち消した／受け取った）</th><th>次は、こう返す</th></tr></thead><tbody><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:24mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:14mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>27</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 09　受け取る力</span></div><div class="pb"><div class="work"><h4>ワーク15　7日間の受け取り練習</h4><p class="wdesc">1日1回、ほめ言葉や親切を「ありがとうございます。嬉しいです」と受け取ります。できた日に○をつけて、ひと言メモを残します。</p>
+<table class="wt"><thead><tr><th style="width:18mm">日</th><th style="width:16mm">○</th><th>ひと言メモ（誰の、どんな言葉？ 受け取ってどう感じた？）</th></tr></thead><tbody>
+<tr style="height:14mm"><td class="lab">1日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab">2日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab">3日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab">4日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab">5日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab">6日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab">7日目</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="work"><h4>口コミの種</h4><p class="wdesc">お客様・受講生・友人からもらった感想や、「あなたのおかげで」という言葉を、ここにためていきます。</p><div class="ruled" data-grow="1" style="height:54mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>28</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 10　お金と値付け</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 10</div><h2>お金と値付け</h2>
+<p class="goal"><span>ゴール</span>お金の思い込みをほどき、価値に見合う値をつける</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>お金をいただくことに、まだ少し罪悪感がある。</p><p>値段を言う瞬間、声が小さくなる。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>お金への反応は、過去の経験が作ったクセ</h5><p>お金について聞いてきた言葉や、身近な大人の姿は、いつのまにか「お金のルール」になります。ルールは事実ではなく、経験から作った仮説です。見直すことができます。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>お金の思い込みは、子どもの頃の経験から来ていることが多い</li><li><span class="cb"></span>値段は、あなたの価値ではなく、お客様が得る結果への対価</li><li><span class="cb"></span>安くして断られるより、適正な値で選ばれるほうが続く</li><li><span class="cb"></span>受け取る金額と、自信は連動している</li><li><span class="cb"></span>数字は、感情をはさまずに、一度書き出す</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">安くしないと売れない</td><td class="ok">安さで選ぶ人は、次も安いほうへ行きます。お客様が選ぶのは、得られる結果です</td></tr><tr><td class="ng">お金の話は、はしたない</td><td class="ok">お金の話を避けると、お客様が決めるための情報を隠すことになります</td></tr><tr><td class="ng">高いと思われたらどうしよう</td><td class="ok">高いか安いかは、お客様が得る結果と比べて決まります</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>29</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 10　お金と値付け</span></div><div class="pb"><div class="work"><h4>ワーク16　お金のルールを探す</h4><p class="wdesc">思いつくままに書きます。</p><table class="wt kv" data-grow="1"><tbody><tr style="height:33mm"><td class="lab" style="width:44mm">お金と聞いて浮かぶ言葉
+（10個）</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:33mm"><td class="lab" style="width:44mm">子どもの頃に聞いた
+お金の言葉</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:33mm"><td class="lab" style="width:44mm">そこから作った、
+私のお金のルール</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:33mm"><td class="lab" style="width:44mm">そのルールは、
+今の私に必要？</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:18mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>30</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 10　お金と値付け</span></div><div class="pb"><div class="work"><h4>ワーク17　数字の現在地</h4><p class="wdesc">感情をはさまず、数字で書きます。</p><table class="wt kv"><tbody><tr style="height:14mm"><td class="lab" style="width:44mm">月に最低限
+必要な金額</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab" style="width:44mm">安心して暮らせる金額</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:14mm"><td class="lab" style="width:44mm">理想の金額</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="work"><h4>ワーク18　提供している価値と値付け</h4><p class="wdesc">自分のサービスを1つ選んで書きます。</p><table class="wt" data-grow="1"><thead><tr><th>お客様が得る結果</th><th>その結果を自分が買うなら、いくら？</th><th>今の価格</th><th>今の価格を言うときの気持ち</th></tr></thead><tbody><tr style="height:36mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:36mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:36mm"><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>31</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 11　「あなたから受けたい」を言葉にする</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 11</div><h2>「あなたから受けたい」を言葉にする</h2>
+<p class="goal"><span>ゴール</span>自分の看板を、一文で言えるようになる</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>何をしている人なのか、うまく説明できない。</p><p>説明するほど、相手の反応が薄くなっていく。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>人は、分かりやすい人に頼みたくなる</h5><p>脳は、情報が多いと選ぶのをやめてしまいます。一言で伝わる人は、選ばれやすくなります。ここでは、あなたらしさを、お客様に伝わる一文に翻訳します。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>説明を増やすより、一文を磨く</li><li><span class="cb"></span>資格名より、お客様の困りごとの言葉で語る</li><li><span class="cb"></span>「誰の・何を・どうする」を決める</li><li><span class="cb"></span>全員に向けない。本気で動く人を選ぶ</li><li><span class="cb"></span>7割で出して、反応を見ながら整える</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">誰にでも役に立てるから、絞れない</td><td class="ok">全員向けの言葉は、誰にも届きません。絞るのは、届けるためです</td></tr><tr><td class="ng">肩書きを立派にしなきゃ</td><td class="ok">肩書きよりも「何が変わるか」が先です</td></tr><tr><td class="ng">まだ完璧じゃないから出せない</td><td class="ok">7割で出して、反応を材料にします</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>32</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 11　「あなたから受けたい」を言葉にする</span></div><div class="pb"><div class="work"><h4>ワーク19　理想のお客様の心の声</h4><p class="wdesc">いちばん届けたい人を、1人思い浮かべます。その人の心の中の声を、そのまま書きます。</p><table class="wt kv" data-grow="1"><tbody><tr style="height:29mm"><td class="lab" style="width:44mm">年齢・立場・今の状況</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab" style="width:44mm">今の悩み</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab" style="width:44mm">心の声
+（口に出せないものも）</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab" style="width:44mm">これまで試したのに
+変わらなかったこと</td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab" style="width:44mm">本当は、どうなりたい？</td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><div class="step"><div class="steplab">今日の一歩</div>
+<div class="stepbody" style="height:18mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>33</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 11　「あなたから受けたい」を言葉にする</span></div><div class="pb"><div class="work"><h4>ワーク20　看板の一文をつくる</h4><p class="wdesc">下の型に当てはめて、3パターン書きます。うまくなくて大丈夫です。</p>
+<div class="formula">（<b>どんな人</b>）が、（<b>どんな状態</b>から）、（<b>どうなれる</b>ように）、（<b>どんな方法</b>）で支えます。</div>
+<div class="decl big"><span>案①</span><div class="dl" style="height:20mm" contenteditable="true" spellcheck="false"></div></div><div class="decl big"><span>案②</span><div class="dl" style="height:20mm" contenteditable="true" spellcheck="false"></div></div><div class="decl big"><span>案③</span><div class="dl" style="height:20mm" contenteditable="true" spellcheck="false"></div></div>
+<h4 style="margin-top:6mm">いちばんしっくりくる一文</h4><div class="ruled" style="height:24mm" contenteditable="true" spellcheck="false"></div>
+<h4 style="margin-top:6mm">信頼できる3人に見せた反応</h4><div class="ruled" data-grow="1" style="height:40mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>34</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 12　90日の歩き方</span></div><div class="pb"><div class="chead"><div class="cno">CHAPTER 12</div><h2>90日の歩き方</h2>
+<p class="goal"><span>ゴール</span>決めて、出して、整える。90日を始める</p></div>
+<h3>こんな心の声、ありませんか</h3>
+<div class="voice"><p>気持ちが整うと、それで満足して終わってしまう。</p><p>やる気がある今のうちに、形にしたい。</p></div>
+<div class="brain"><div class="brainlab">脳科学で見ると</div><h5>習慣は、小さく始めるほど続く</h5><p>大きな目標は、脳が「危険」と感じて止まりやすくなります。今日できる小さな行動は抵抗が少なく、続けるうちに「できた」の記録が積み上がります。</p></div>
+<h3>この章の心得</h3>
+<ul class="checks"><li><span class="cb"></span>目標は、今日できるレベルまで小さくする</li><li><span class="cb"></span>毎週、同じ曜日に振り返る</li><li><span class="cb"></span>できなかった理由ではなく、次の一手を書く</li><li><span class="cb"></span>仲間に宣言する</li><li><span class="cb"></span>完成度より、発信量</li></ul>
+<h3>思考の切り替え</h3>
+<table class="shift"><thead><tr><th>いまの口ぐせ</th><th>こう言い換えてみる</th></tr></thead><tbody><tr><td class="ng">気持ちが整ってから動く</td><td class="ok">動くから、整います。整うのを待つほど、動けなくなります</td></tr><tr><td class="ng">計画を完璧にしてから始める</td><td class="ok">7割の計画で始めて、毎週直します</td></tr><tr><td class="ng">続かない私は意志が弱い</td><td class="ok">意志ではなく、仕組みの問題です。続く形に変えます</td></tr></tbody></table>
+<div class="work" style="margin-top:4mm"><h4>この章で、自分に当てはまったこと</h4><div class="ruled" data-grow="1" style="height:24mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>35</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 12　90日の歩き方</span></div><div class="pb"><div class="work"><h4>ワーク21　1年後の理想</h4><p class="wdesc">これまでのワークで見えた「私らしい価値観」に沿って、1年後の理想の状態を書きます。</p><table class="wt" data-grow="1"><thead><tr><th>領域</th><th>1年後の理想の状態</th><th>そのために、まず変えること</th></tr></thead><tbody><tr style="height:29mm"><td class="lab">仕事</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">お金</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">時間・ゆとり</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">人間関係</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">心と体</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr style="height:29mm"><td class="lab">暮らし・夢</td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>36</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 12　90日の歩き方</span></div><div class="pb"><div class="work"><h4>ワーク22　90日プラン</h4><p class="wdesc">「本を読む」ではなく「本を検索して注文する」。今日できるレベルまで小さく書きます。</p>
+<table class="wt" data-grow="1"><tbody>
+<tr style="height:20mm"><td class="lab" style="width:34mm">90日後の目標</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:26mm"><td class="lab">1か月目<br>（整える）</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:26mm"><td class="lab">2か月目<br>（出す）</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:26mm"><td class="lab">3か月目<br>（整え直す）</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:26mm"><td class="lab">毎週やること</td><td contenteditable="true" spellcheck="false"></td></tr>
+<tr style="height:26mm"><td class="lab">今日できる<br>最初の一歩</td><td contenteditable="true" spellcheck="false"></td></tr>
+</tbody></table></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>37</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>CHAPTER 12　90日の歩き方</span></div><div class="pb"><div class="pledge"><div class="pl1">決める日</div><h2>私は、この位置に立つ</h2>
+<p>ここまで書いてきたことは、もう、あなたの中にあります。<br>あとは、決めて、出すだけです。</p>
+<div class="pbox" contenteditable="true" spellcheck="false"></div>
+<div class="psign"><div><span>日付</span><i contenteditable="true" spellcheck="false"></i></div><div><span>名前</span><i contenteditable="true" spellcheck="false"></i></div></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>38</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>MEMO</span></div><div class="pb"><div class="memo"><h3>Memo</h3><div class="ruled" data-grow="1" style="height:235mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>39</span></div></section>
+<section class="page"><div class="ph"><b>マインドチューニング講座　ワークブック</b><span>MEMO</span></div><div class="pb"><div class="memo"><h3>Memo</h3><div class="ruled" data-grow="1" style="height:235mm" contenteditable="true" spellcheck="false"></div></div></div><div class="pf"><span>美智代（みっちゃん先生）</span><span>40</span></div></section>
+<script>
+function stretch(){document.querySelectorAll('.pb').forEach(function(pb){
+  var t=pb.querySelector('[data-grow]'); if(!t) return;
+  var rows=t.tagName==='TABLE'?[].slice.call(t.tBodies[0].rows):null;
+  if(rows){rows.forEach(function(r){if(r.dataset.h0){r.style.height=r.dataset.h0+'px'}else{r.dataset.h0=r.getBoundingClientRect().height}});}
+  else{if(t.dataset.h0){t.style.height=t.dataset.h0+'px'}else{t.dataset.h0=t.getBoundingClientRect().height}}
+  var last=pb.lastElementChild; var free=pb.getBoundingClientRect().bottom-last.getBoundingClientRect().bottom-14;
+  if(free<=0) return;
+  if(rows){var add=free/rows.length;rows.forEach(function(r){r.style.height=(parseFloat(r.dataset.h0)+add)+'px'})}
+  else{t.style.height=(parseFloat(t.dataset.h0)+free)+'px'}
+});}
+window.addEventListener('load',function(){stretch();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(stretch)});
+window.addEventListener('beforeprint',stretch);
+</script>
+</body></html>
