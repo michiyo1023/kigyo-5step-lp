@@ -1,0 +1,23 @@
+<!--
+Googleの「お気に入り」ボタン 貼り付け用コード（志田美智代さん用）
+※ 対象は「ドメイン直下」か「サブドメイン」のサイトだけです。
+   note.com/michiyo_1023 のようなnoteのページには使えません（理由は返信に記載）。
+   独自ドメイン（例：example.com）のサイトを持ったときに使います。
+   YOUR-DOMAIN.com の部分は、ご自分のドメインに書き換えてください。
+-->
+
+<!-- ■ A：リンク式（JavaScriptが使えないCMSでもOK／色を自由に変えられる） -->
+<a href="https://www.google.com/preferences/favorites?q=YOUR-DOMAIN.com"
+   target="_blank" rel="noopener"
+   style="display:inline-block;padding:14px 28px;background:#c2410c;color:#ffffff;
+          font-weight:bold;font-size:16px;text-decoration:none;border-radius:999px;
+          box-shadow:0 3px 8px rgba(0,0,0,.2);">
+  ★ Googleのお気に入りに追加
+</a>
+<!-- #c2410c は仮の色（濃いオレンジ）。サイトのメインカラーのコードに替えてください -->
+
+<!-- ■ B：JavaScript式（Google標準デザイン。色は light / dark の2種類のみ） -->
+<!-- ① <head> の中に -->
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+<!-- ② ブログ記事の下に -->
+<div google-favorites-btn data-theme="dark" data-lang="ja" data-label="creator"></div>
